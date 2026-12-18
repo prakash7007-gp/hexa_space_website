@@ -11,7 +11,7 @@ const SLIDES = [
   { img: g4, label: "Bedrooms", title: "Calm rooms that feel like your own" },
 ];
 
-const INTERVAL = 5000;
+const INTERVAL = 3000;
 
 export default function HeroSlider() {
   const [active, setActive] = useState(0);
