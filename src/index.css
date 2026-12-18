@@ -1,0 +1,5 @@
+/* Base reset - main styles live in hexa-space.css */
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+}
