@@ -29,7 +29,7 @@ export default function Projects() {
           </div>
           <div className="projects-grid">
             {items.map((p) => (
-              <article className="project-card" key={p.title + p.location}>
+              <article className="project-card" data-tilt key={p.title + p.location}>
                 <div className="project-media">
                   <img src={p.img} alt={`${p.cat} — ${p.title}`} />
                   <div className="project-overlay">

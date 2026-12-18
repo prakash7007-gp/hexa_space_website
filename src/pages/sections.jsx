@@ -34,7 +34,7 @@ export function ServicesGrid({ limit, dark = false }) {
   return (
     <div className="grid-4">
       {items.map((s) => (
-        <article className="card service-card" key={s.title}>
+        <article className="card service-card" data-tilt key={s.title}>
           <span className="card-icon"><Icon k={s.icon} /></span>
           <h3>{s.title}</h3>
           <p>{s.desc}</p>
@@ -50,7 +50,7 @@ export function WhyList({ limit }) {
   return (
     <div className="why-list">
       {items.map((w, i) => (
-        <div className="why-item" key={w.title}>
+        <div className="why-item" data-tilt key={w.title}>
           <span className="why-num">{String(i + 1).padStart(2, "0")}</span>
           <div><h3>{w.title}</h3><p>{w.desc}</p></div>
         </div>
@@ -103,7 +103,7 @@ export function ProjectGrid() {
   return (
     <div className="projects-grid">
       {PROJECT_DATA.map((p) => (
-        <article className="project-card" key={p.title}>
+        <article className="project-card" data-tilt key={p.title}>
           <div className="project-media">
             <img src={p.img} alt={`${p.cat} — ${p.title}`} />
             <div className="project-overlay">

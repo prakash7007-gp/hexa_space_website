@@ -28,7 +28,7 @@ export default function Gallery() {
               </div>
               <div className={g.items.length > 2 ? "grid-3" : "grid-2"}>
                 {g.items.map(p => (
-                  <figure className="project-card" key={p.title} style={{ margin: 0 }}>
+                  <figure className="project-card" data-tilt key={p.title} style={{ margin: 0 }}>
                     <button className="project-media" style={{ width: "100%", border: 0, padding: 0, background: "none", cursor: "zoom-in" }} onClick={() => setActive(p)} aria-label={`View ${p.title}`}>
                       <img src={p.img} alt={`${p.cat} — ${p.title}`} />
                     </button>

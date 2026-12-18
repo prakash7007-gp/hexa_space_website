@@ -77,7 +77,7 @@ export default function Home() {
           </div>
           <div className="grid-3">
             {[g2, g3, g5].map((img, i) => (
-              <Link className="project-card" to="/projects" key={i}>
+              <Link className="project-card" data-tilt to="/projects" key={i}>
                 <div className="project-media"><img src={img} alt="HEXA SPACE project" /></div>
               </Link>
             ))}
