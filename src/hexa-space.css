@@ -72,8 +72,9 @@ button{cursor:pointer}
 /* Page hero */
 .page-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:150px 0 72px;color:#fff;background:#2a0425;overflow:hidden}
 .page-hero.home{min-height:100vh;min-height:100svh;padding:140px 0 86px;align-items:center}
-.page-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.9) sepia(0)}
-.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(53,5,47,.72) 0%,rgba(72,11,63,.42) 48%,rgba(53,5,47,.2) 100%)}
+.page-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.95) sepia(0)}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(53,5,47,.6) 0%,rgba(72,11,63,.32) 48%,rgba(53,5,47,.12) 100%)}
+.page-hero h1,.page-hero .lead{text-shadow:0 2px 18px rgba(20,3,18,.45)}
 .page-hero .wrap{position:relative;z-index:2}
 .page-hero h1{color:#fff;max-width:980px;margin-bottom:.35em}
 .page-hero h1 span{color:var(--gold)}
@@ -275,30 +276,16 @@ a.contact-row:hover .contact-row-value{color:var(--purple)}
 .lightbox-cap span{font-size:.9rem;color:var(--muted)}
 .lightbox-close{position:absolute;right:-14px;top:-14px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--plum);border:0;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 
-/* 3D depth: parallax heroes and pointer-follow tilt cards */
-.page-hero{transform-style:preserve-3d}
-.page-hero-bg{transform:scale(1.09) translate3d(var(--hx,0px),calc(var(--hy,0px) + var(--hs,0px)),0);transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.page-hero .wrap{transform:translate3d(calc(var(--hx,0px) * -.22),calc(var(--hy,0px) * -.22),0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.page-hero.home::before{content:"";position:absolute;right:7%;top:15%;z-index:1;width:190px;height:218px;pointer-events:none;background:linear-gradient(145deg,rgba(198,161,91,.85),rgba(198,161,91,.05));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.16;animation:hexDrift 10s ease-in-out infinite}
-@keyframes hexDrift{
-  0%,100%{transform:perspective(900px) rotateX(12deg) rotateY(-20deg) translateY(0)}
-  50%{transform:perspective(900px) rotateX(-10deg) rotateY(22deg) translateY(-22px)}
-}
+/* Steady 3D accents — no pointer-follow movement */
+.page-hero-bg{transform:scale(1.06)}
+.page-hero.home::before{content:"";position:absolute;right:7%;top:15%;z-index:1;width:190px;height:218px;pointer-events:none;background:linear-gradient(145deg,rgba(198,161,91,.85),rgba(198,161,91,.05));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.14;transform:perspective(900px) rotateX(8deg) rotateY(-15deg)}
 
-[data-tilt]{position:relative;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .22s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;will-change:transform}
-[data-tilt]:hover,[data-tilt]:focus-within{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) translateZ(10px);z-index:3}
-[data-tilt]::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 58%)}
-[data-tilt]:hover::after,[data-tilt]:focus-within::after{opacity:1}
-.dark [data-tilt]::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(198,161,91,.18),transparent 58%)}
-.project-card[data-tilt]::after{border-radius:2px}
+[data-tilt]{position:relative;transform-style:preserve-3d;transform:perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease}
+[data-tilt]:hover,[data-tilt]:focus-within{transform:perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(-6px) translateZ(8px);z-index:3}
 .why-item[data-tilt]{transform-origin:left center}
 
 @media (max-width: 900px){
   .page-hero.home::before{display:none}
-}
-@media (prefers-reduced-motion: reduce){
-  .page-hero-bg,.page-hero .wrap,[data-tilt]{transform:none!important}
-  .page-hero.home::before{animation:none}
 }
 
 /* 4-image hero slider */

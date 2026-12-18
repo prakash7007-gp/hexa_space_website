@@ -1,7 +1,6 @@
 ﻿import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import "./hexa-space.css";
 import { Header, Footer, FloatingWA, ScrollToTop } from "./components/Layout";
-import { use3DEffects } from "./components/effects";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -11,7 +10,6 @@ import Contact from "./pages/Contact";
 
 function AppShell() {
   const location = useLocation();
-  use3DEffects(location.pathname);
   return (
     <>
       <ScrollToTop />
