@@ -1,20 +1,12 @@
 ﻿import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { NAV, WA } from "../data";
+import brandLogo from "../assets/hexa-logo.png";
 
 function Logo() {
   return (
     <Link to="/" className="logo" aria-label="HEXA SPACE home" onClick={() => window.scrollTo(0, 0)}>
-      <span className="logo-mark">
-        <svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#C6A15B" strokeWidth="1.6">
-          <path d="M17 2l14 8v18l-14 8L3 28V10z" />
-          <path d="M17 2v34M3 10l28 18M31 10L3 28" strokeOpacity=".5" />
-        </svg>
-      </span>
-      <span className="logo-type">
-        <span className="logo-name">HEXA SPACE</span>
-        <span className="logo-tag">Interior · Design · Build</span>
-      </span>
+      <img className="brand-logo" src={brandLogo} alt="HEXA SPACE — Interior, Design, Build" />
     </Link>
   );
 }
@@ -71,18 +63,7 @@ export function Footer() {
         </div>
         <div className="footer-grid">
           <div className="footer-brand">
-            <div className="logo" style={{ marginBottom: 16 }}>
-              <span className="logo-mark">
-                <svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#C6A15B" strokeWidth="1.6">
-                  <path d="M17 2l14 8v18l-14 8L3 28V10z" />
-                  <path d="M17 2v34M3 10l28 18M31 10L3 28" strokeOpacity=".5" />
-                </svg>
-              </span>
-              <span className="logo-type">
-                <span className="logo-name">HEXA SPACE</span>
-                <span className="logo-tag">Interior · Design · Build</span>
-              </span>
-            </div>
+            <div style={{ marginBottom: 16 }}><Logo /></div>
             <p>Interior design and turnkey execution for homes and workplaces in Chennai — from concept to handover.</p>
             <div className="socials">
               {[["IG", "Instagram"], ["FB", "Facebook"], ["in", "LinkedIn"], ["YT", "YouTube"]].map(([s, n]) => (
