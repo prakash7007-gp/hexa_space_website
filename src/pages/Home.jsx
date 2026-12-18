@@ -1,6 +1,7 @@
 ﻿import { Link } from "react-router-dom";
 import { ServicesGrid, WhyList, ProcessSteps, Testimonials } from "./sections";
 import { Arrow } from "../components/Layout";
+import HeroSlider from "../components/HeroSlider";
 import g1 from "../assets/gallery/g1.jpg";
 import g2 from "../assets/gallery/g2.jpg";
 import g3 from "../assets/gallery/g3.jpg";
@@ -8,13 +9,11 @@ import g4 from "../assets/gallery/g4.jpg";
 import g5 from "../assets/gallery/g5.jpg";
 import g6 from "../assets/gallery/g6.jpg";
 
-const HERO = "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=80";
-
 export default function Home() {
   return (
     <>
       <section className="page-hero home hexbg">
-        <img className="page-hero-bg" src={HERO} alt="" />
+        <HeroSlider />
         <div className="page-hero-overlay" />
         <div className="wrap">
           <span className="eyebrow">Interior · Design · Build · Chennai</span>
